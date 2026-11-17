@@ -1,5 +1,23 @@
 # Fretr app
 
+## Getting started
+
+This project uses **Node 24** (see `.nvmrc`). With the right Node version active:
+
+```sh
+npm install
+npm run dev
+```
+
+Vite serves the app at `http://localhost:3000`.
+
+Other commands:
+
+- `npm test` — run the test suite once
+- `npm run test:watch` — run tests in watch mode
+- `npm run build` — type-check and build production assets into `dist/`
+- `npm run preview` — serve the production build locally
+
 ## Implementation details
 
 Fretr is a web application that helps fretted instrument musicians find and learn notes on their instrument fretboard. It potentially works for any fretted instrument with regularly spaced frets using 12-tone equal temperament. For example: the guitar, the ukulele, the baritone, and bass guitar, and the mandolin.

@@ -2,7 +2,7 @@ import { findScale, makeScale } from "../context/scales";
 import { midiToNote } from "../context/notation";
 import { getInstrument, getTuning } from "../context/instrumentRack";
 import InstrumentSelector from "../controls/InstrumentSelector";
-import React, { useState } from "react";
+import { useState } from "react";
 import ScaleSelector from "../controls/ScaleSelector";
 import Note from "./Note";
 import Inlay from "./Inlay";

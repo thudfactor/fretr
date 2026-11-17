@@ -1,5 +1,3 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies
 /node_modules
 /.pnp
@@ -9,11 +7,7 @@
 /coverage
 
 # production
-/build
-/lambda
-
-# tailwind
-/src/css/main.css
+/dist
 
 # misc
 .DS_Store
@@ -22,9 +16,7 @@
 .env.test.local
 .env.production.local
 .vscode/
-dist/
 .cache
-
 
 npm-debug.log*
 yarn-debug.log*

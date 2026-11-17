@@ -1,17 +1,13 @@
 import { findScale, makeScale } from "./scales";
 
-test("unknown scales return null", () => {
-  expect(findScale("fish")).toBeNull;
+test("unknown scales return undefined", () => {
+  expect(findScale("fish")).toBeUndefined();
 });
 
 test("locrian slug return Locrian scale", () => {
   const scale = findScale("locrian");
-  if (scale) {
-    expect(scale.name).toBe("Locrian");
-  } else {
-    fail();
-    // Scale is null
-  }
+  expect(scale).toBeDefined();
+  expect(scale.name).toBe("Locrian");
 });
 
 test("Failing to find a scale name returns the chromatic scale at the root specified", () => {

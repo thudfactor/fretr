@@ -39,24 +39,18 @@ const borderWidthsExpansion = Object.fromEntries(
   [...range(1, 12)].map((i) => [i, `${i}px`])
 );
 
-// TODO: Invalidate need for whitelistPatterns
-// Whitelist patterns target fretboard layout classes that are composed programatically,
-// in violation of tailwind best practices
-module.exports = {
-  // opt-in to early deprications, tw2.0 behavior
-  future: {
-    removeDeprecatedGapUtilities: true,
-    purgeLayersByDefault: true,
-  },
-  purge: {
-    content: [
-      "./src/**/*.tsx",
-      "./src/**/*.js",
-      "./src/**/*.html",
-      "./public/**/*.html",
-    ],
-    options: { whitelistPatterns: [/(col|row)-(start|span|end)*/, /px$/] },
-  },
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,jsx,ts,tsx}",
+    "./public/**/*.html",
+  ],
+  // Fretboard layout classes are composed programmatically, so tailwind
+  // cannot see them in the source. These patterns keep them in the build.
+  safelist: [
+    { pattern: /(col|row)-(start|span|end)/ },
+    ...[...range(1, 12)].flatMap((i) => [`h-${i}px`, `-my-${i}px`]),
+  ],
   theme: {
     extend: {
       flex: {
@@ -78,6 +72,5 @@ module.exports = {
       display: ["Satisfy", "serif"],
     },
   },
-  variants: {},
   plugins: [],
 };
