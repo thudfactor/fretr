@@ -1,19 +1,19 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/app/node_modules
+/node_modules
 /.pnp
 .pnp.js
 
 # testing
-/app/coverage
+/coverage
 
 # production
-/app/build
-/app/lambda
+/build
+/lambda
 
 # tailwind
-/app/src/css/main.css
+/src/css/main.css
 
 # misc
 .DS_Store
@@ -29,5 +29,3 @@ dist/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-
-
