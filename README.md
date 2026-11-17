@@ -4,7 +4,7 @@
 
 Fretr is a web application that helps fretted instrument musicians find and learn notes on their instrument fretboard. It potentially works for any fretted instrument with regularly spaced frets using 12-tone equal temperament. For example: the guitar, the ukulele, the baritone, and bass guitar, and the mandolin.
 
-Instrument data is stored as a JSON data structure here: `/src/utils/instrumentRack.json`. In this data file you can set the number of frets, the position of inlays, and any tunings you want to provide for the instrument. For example, here is a definition for a four-string, 18-fret ukulele with standard ("Reentrant") and Low G tuning.
+Instrument data is stored as a JSON data structure here: `/src/context/instrumentRack.json`. In this data file you can set the number of frets, the position of inlays, and any tunings you want to provide for the instrument. For example, here is a definition for a four-string, 18-fret ukulele with standard ("Reentrant") and Low G tuning.
 
 ```json
 {
@@ -31,7 +31,7 @@ Instrument data is stored as a JSON data structure here: `/src/utils/instrumentR
 
 The array length of the `strings` property for a tuning dictates the number of strings the instrument has. This should be consistent across all tunings for this instrument. This means a seven-string guitar or a five-string bass should be defined as its own instrument, not an alternate tuning on a six-string. The numbers assigned to each string are the MIDI codes for the note played when the string is plucked open. In this convention, "Middle C" on a keyboard is `60`.
 
-In addition to showing the notes on the fretboards of these instruments, Fretr can also display a variety of scales. Scales are defined independently of instruments here: `/src/utils/scales.json`. For example, here is a definition of the Ionian (or major) scale:
+In addition to showing the notes on the fretboards of these instruments, Fretr can also display a variety of scales. Scales are defined independently of instruments here: `/src/context/scales.json`. For example, here is a definition of the Ionian (or major) scale:
 
 ```json
 {
