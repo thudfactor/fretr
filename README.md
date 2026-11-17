@@ -1,17 +1,5 @@
 # Fretr app
 
-## Getting started
-
-I like to develop this project using a Docker container, but it is not strictly necessary. If you are not going to use docker, be aware that this project uses **Node 14.11**.
-
-The docker image I use layers [ttyd](https://tsl0922.github.io/ttyd/) over the top of the official Node container. This lets you connect to `localhost:3001` to run commands on the container. So, to get started:
-
-1. Install Docker if you haven't already.
-2. Run `docker-compose up` in the project root (where this file is)
-3. Point your browser to `localhost:3001.` You should get what looks like a terminal in your browser window.
-4. `yarn install`
-5. `yarn start`
-
 ## Implementation details
 
 Fretr is a web application that helps fretted instrument musicians find and learn notes on their instrument fretboard. It potentially works for any fretted instrument with regularly spaced frets using 12-tone equal temperament. For example: the guitar, the ukulele, the baritone, and bass guitar, and the mandolin.
