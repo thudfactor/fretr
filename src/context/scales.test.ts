@@ -1,21 +1,23 @@
 import { findScale, makeScale } from "./scales";
 
 test("unknown scales return undefined", () => {
+  // @ts-expect-error
   expect(findScale("fish")).toBeUndefined();
 });
 
-test("locrian slug return Locrian scale", () => {
+test("locrian slug returns Locrian scale", () => {
   const scale = findScale("locrian");
-  expect(scale).toBeDefined();
-  expect(scale.name).toBe("Locrian");
+  expect(scale?.name).toBe("Locrian");
 });
 
 test("Failing to find a scale name returns the chromatic scale at the root specified", () => {
+  // @ts-expect-error
   const scale = makeScale("A", "stupidian").join(" ");
   expect(scale).toBe("A A♯ B C C♯ D D♯ E F F♯ G G♯");
 });
 
 test("Failing to find a scale root returns an empty scale", () => {
+  // @ts-expect-error
   const scale = makeScale("Q", "stupidian").join(" ");
   expect(scale).toBe("");
 });

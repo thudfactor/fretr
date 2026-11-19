@@ -1,11 +1,13 @@
-import sharpNotes from "./sharpNotes.json";
-import flatNotes from "./flatNotes.json";
+import { sharpNotes, flatNotes, type Notes } from "./scales";
 
 interface NoteInterface {
-  name: string;
+  name: Notes;
   octave: number;
 }
 
+/**
+ * given a note, return the midi code for that note.
+ */
 export function noteToMidi(note: NoteInterface): number {
   const { name, octave } = note;
   if (octave < 0 || octave > 8) throw Error(`Octave out of range, ${octave}`);
@@ -24,17 +26,24 @@ export function noteToMidi(note: NoteInterface): number {
   return 12 + noteIndex + octave * 12;
 }
 
+/**
+ * Given a midi value, return the note. Since many midi notes can
+ * be spelled differently ("G♯", "A♭"), accept an options argument
+ * to choose a spelling.
+ */
 export function midiToNote(
   midiNumber: number,
-  options = { flats: false }
+  options = { flats: false },
 ): NoteInterface {
   const { flats } = options;
 
   if (midiNumber < 21 || midiNumber > 108)
     throw Error("Note number out of range " + midiNumber);
 
+  const pitchClass = midiNumber % 12;
   const octave = Math.floor(midiNumber / 12) - 1;
-  const name = flats ? flatNotes[midiNumber % 12] : sharpNotes[midiNumber % 12];
+
+  const name = flats ? flatNotes[pitchClass] : sharpNotes[pitchClass];
 
   return { name, octave };
 }

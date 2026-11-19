@@ -1,9 +1,13 @@
-import React from "react";
+import styles from './inlay.css';
 
-export default function Inlay({ fret, numStrings }) {
+interface InlayProps {
+  fret: number;
+  numStrings: number;
+}
+
+export function Inlay({ fret, numStrings }:InlayProps) {
   return (
     <div
-      key={`inlay-${fret}`}
       className={`relative row-start-1 col-start-${fret + 1} col-end-${
         fret + 2
       } row-end-${numStrings + 1}`}

@@ -1,22 +1,29 @@
-import React from "react";
-import { rootNotes, getScaleList } from "../context/scales";
+import { type Notes, type ScaleSlug } from "@/context";
+import { notes, getScaleList } from "../context/scales";
 import Select from "./Select";
+
+interface ScaleSelectorProps {
+  root: Notes;
+  scale: ScaleSlug;
+  handleChange: (root: Notes, scale: ScaleSlug) => void;
+  className?: string;
+}
 
 export default function ScaleSelector({
   root,
   scale,
   className,
   handleChange,
-}) {
-  function swapRoot(newRoot) {
+}: ScaleSelectorProps) {
+  function swapRoot(newRoot: Notes) {
     handleChange(newRoot, scale);
   }
 
-  function swapScale(newScale) {
+  function swapScale(newScale: ScaleSlug) {
     handleChange(root, newScale);
   }
 
-  const rootOptions = rootNotes.map((v) => {
+  const rootOptions = notes.map((v) => {
     return { name: v, slug: v };
   });
 
