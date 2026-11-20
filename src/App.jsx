@@ -1,7 +1,4 @@
-import Header from "./components/Header";
-import Footer from "./components/Footer/footer";
-import { FretBoard } from "./components/Fretboard";
-import Instruction from "./components/Instruction";
+import { Header, Footer, FretBoard, Instruction } from "./components";
 
 function App() {
   return (
