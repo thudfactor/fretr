@@ -1,4 +1,4 @@
-import { getInstrument, getTuning } from "./instrumentRack.js";
+import { getInstrument, getTuning } from "./instrument-rack.js";
 
 test("Get a guitar off the rack", () => {
   const guitar = getInstrument("guitar");

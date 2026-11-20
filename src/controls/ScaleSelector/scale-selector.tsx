@@ -1,6 +1,6 @@
 import { type Notes, type ScaleSlug } from "@/context";
-import { notes, getScaleList } from "../context/scales";
-import Select from "./Select";
+import { notes, getScaleList } from "@/context/scales";
+import { Select } from "../Select";
 
 interface ScaleSelectorProps {
   root: Notes;
@@ -9,7 +9,7 @@ interface ScaleSelectorProps {
   className?: string;
 }
 
-export default function ScaleSelector({
+export function ScaleSelector({
   root,
   scale,
   className,
@@ -34,14 +34,14 @@ export default function ScaleSelector({
         options={rootOptions}
         name="root"
         label="Root"
-        onChange={swapRoot}
+        onChange={(e) => swapRoot(e.currentTarget.value as Notes)}
       />
       <Select
         value={scale}
         options={getScaleList()}
         name="scale"
         label="Scale"
-        onChange={swapScale}
+        onChange={(e) => swapScale(e.currentTarget.value as ScaleSlug)}
       />
     </div>
   );

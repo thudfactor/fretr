@@ -1,0 +1,10 @@
+.inlay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-size: 1rem;
+  line-height: 1;
+  translate: -50% -50%;
+  color: goldenrod;
+  opacity: 0.9;
+}

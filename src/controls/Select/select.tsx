@@ -1,6 +1,12 @@
-import React from "react";
+interface SelectProps {
+  value: string;
+  label: string;
+  name: string;
+  options: { name: string; slug: string }[];
+  onChange: React.ChangeEventHandler<HTMLSelectElement>;
+}
 
-export default function Select({ value, options, label, name, onChange }) {
+export function Select({ value, options, label, name, onChange }: SelectProps) {
   return (
     <label className="mr-6">
       <span className="text-white">{label}</span>
@@ -8,7 +14,7 @@ export default function Select({ value, options, label, name, onChange }) {
         name={name}
         value={value}
         className="border border-gray-600 mr-2 text-base p-2 mx-4"
-        onChange={(e) => onChange(e.target.value)}
+        onChange={onChange}
       >
         {options.map((o) => (
           <option key={`name-${o.slug}`} value={o.slug}>

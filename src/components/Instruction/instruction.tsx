@@ -1,6 +1,4 @@
-import React from "react";
-
-export default function Instruction() {
+export function Instruction() {
   return (
     <div className="editorial p-5 text-xl leading-loose font-serif text-gray-100">
       <div className="max-w-3xl mx-auto">

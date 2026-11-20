@@ -1,4 +1,4 @@
-import { noteToMidi, midiToNote } from "./notation";
+import { noteToMidi, midiToNote, noteForPitch } from "./notation";
 
 test("returns middle C", () => {
   const middleC = midiToNote(60);
@@ -90,14 +90,34 @@ test("Returns 27 for E♭1", () => {
   expect(noteID).toBe(27);
 });
 
+test("Returns 65 for E♯4", () => {
+  const noteID = noteToMidi({ name: "E♯", octave: 4 });
+  expect(noteID).toBe(65);
+});
+
+test("Returns 72 for B♯4, which sounds like C5", () => {
+  // B♯ is a real spelling even though a piano has no B♯ key. Its octave
+  // number follows the written letter, so B♯4 is one semitone above B4.
+  const noteID = noteToMidi({ name: "B♯", octave: 4 });
+  expect(noteID).toBe(72);
+});
+
+test("Returns 59 for C♭4, which sounds like B3", () => {
+  const noteID = noteToMidi({ name: "C♭", octave: 4 });
+  expect(noteID).toBe(59);
+});
+
+test("Returns 62 for C𝄪4", () => {
+  const noteID = noteToMidi({ name: "C𝄪", octave: 4 });
+  expect(noteID).toBe(62);
+});
+
 test("throws on non-existent notes", () => {
-  // C♭ is a real note, but not in our piano-style vocabulary.
-  // We need to guard against it because data is serialized /
-  // deserialized elsewhere, so values normally caught by type-
-  // checking might leak through.
+  // Values normally caught by type-checking can leak through
+  // serialized state, so guard against them at runtime too.
   expect(() => {
     // @ts-expect-error - intentionally not a valid Notes
-    noteToMidi({ name: "C♭", octave: 1 });
+    noteToMidi({ name: "H", octave: 1 });
   }).toThrow();
 });
 
@@ -125,4 +145,17 @@ test("throws on high octaves", () => {
   expect(() => {
     noteToMidi({ name: "A", octave: 10 });
   }).toThrow();
+});
+
+test("noteForPitch keeps the spelling it is given", () => {
+  expect(noteForPitch("B♭", 70)).toEqual({ name: "B♭", octave: 4 });
+  expect(noteForPitch("A♯", 70)).toEqual({ name: "A♯", octave: 4 });
+});
+
+test("noteForPitch names the octave after the written letter", () => {
+  // C5 and B♯4 are the same piano key, but notation puts them in different
+  // octaves because octave numbers count letter names, not pitch.
+  expect(noteForPitch("C", 72)).toEqual({ name: "C", octave: 5 });
+  expect(noteForPitch("B♯", 72)).toEqual({ name: "B♯", octave: 4 });
+  expect(noteForPitch("C♭", 59)).toEqual({ name: "C♭", octave: 4 });
 });
