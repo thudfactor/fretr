@@ -40,7 +40,7 @@ const borderWidthsExpansion = Object.fromEntries(
 );
 
 // The design system's scales, exposed as Tailwind utilities such as
-// `p-thud-sm` and `text-thud-md`.
+// `p-thud-sm`, `text-thud-md` and `rounded-thud-sm`.
 const thudSteps = (scale, steps) =>
   Object.fromEntries(
     steps.map((step) => [`thud-${step}`, `var(--thud-${scale}-${step})`])
@@ -48,6 +48,7 @@ const thudSteps = (scale, steps) =>
 
 const thudSpacing = thudSteps("space", ["3xs", "2xs", "xs", "sm", "md", "lg", "xl"]);
 const thudFontSize = thudSteps("fontsize", ["xs", "sm", "md", "lg", "xl", "2xl"]);
+const thudRadius = thudSteps("radius", ["sm", "md", "lg", "full"]);
 
 export default {
   content: [
@@ -71,6 +72,7 @@ export default {
       },
       spacing: { ...spacingExpansion, ...thudSpacing },
       fontSize: thudFontSize,
+      borderRadius: thudRadius,
       colors: {
         page: "var(--thud-background)",
         ink: "var(--thud-foreground)",

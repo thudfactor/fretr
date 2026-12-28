@@ -33,7 +33,7 @@ export function Note({
       data-inst-string={instString}
     >
       <div
-        className={`noteName mx-auto w-8 font-medium p-1 rounded-md relative text-thud-xs ${highlightClasses[highlight]} note-${name}`}
+        className={`noteName mx-auto w-8 font-medium p-1 rounded-thud-sm relative text-thud-xs ${highlightClasses[highlight]} note-${name}`}
       >
         {name}
       </div>
