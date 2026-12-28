@@ -13,7 +13,7 @@ export function Select({ value, options, label, name, onChange }: SelectProps) {
       <select
         name={name}
         value={value}
-        className="border border-wire bg-page text-ink text-thud-sm p-thud-2xs mx-thud-2xs"
+        className="border border-control bg-page text-ink text-thud-sm p-thud-2xs mx-thud-2xs"
         onChange={onChange}
       >
         {options.map((o) => (
