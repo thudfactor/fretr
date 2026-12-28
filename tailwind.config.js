@@ -91,6 +91,10 @@ export default {
         "note-scale": "var(--fretr-note-scale)",
         "note-ink": "var(--fretr-note-ink)",
       },
+      borderColor: {
+        control: "var(--thud-bordercolor-control)",
+        divider: "var(--thud-bordercolor-divider)",
+      },
       borderWidth: borderWidthsExpansion,
       gridColumn: gridColSpanExpansion,
       gridColumnStart: gridColExpansion,
