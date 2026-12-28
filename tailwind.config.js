@@ -39,6 +39,16 @@ const borderWidthsExpansion = Object.fromEntries(
   [...range(1, 12)].map((i) => [i, `${i}px`])
 );
 
+// The design system's scales, exposed as Tailwind utilities such as
+// `p-thud-sm` and `text-thud-md`.
+const thudSteps = (scale, steps) =>
+  Object.fromEntries(
+    steps.map((step) => [`thud-${step}`, `var(--thud-${scale}-${step})`])
+  );
+
+const thudSpacing = thudSteps("space", ["3xs", "2xs", "xs", "sm", "md", "lg", "xl"]);
+const thudFontSize = thudSteps("fontsize", ["xs", "sm", "md", "lg", "xl", "2xl"]);
+
 export default {
   content: [
     "./index.html",
@@ -59,7 +69,26 @@ export default {
       inset: {
         "1/2": "50%",
       },
-      spacing: spacingExpansion,
+      spacing: { ...spacingExpansion, ...thudSpacing },
+      fontSize: thudFontSize,
+      colors: {
+        page: "var(--thud-background)",
+        ink: "var(--thud-foreground)",
+        link: "var(--thud-link-normal)",
+        "link-hover": "var(--thud-link-hover)",
+        masthead: "var(--thud-surface-1)",
+        "masthead-ink": "var(--thud-surface-1-contrast)",
+        neck: "var(--thud-surface-4)",
+        "neck-ink": "var(--thud-surface-4-contrast)",
+        "neck-edge": "var(--thud-accent-4)",
+        board: "var(--fretr-board)",
+        "board-ink": "var(--fretr-board-ink)",
+        wire: "var(--fretr-wire)",
+        "note-root": "var(--fretr-note-root)",
+        "note-special": "var(--fretr-note-special)",
+        "note-scale": "var(--fretr-note-scale)",
+        "note-ink": "var(--fretr-note-ink)",
+      },
       borderWidth: borderWidthsExpansion,
       gridColumn: gridColSpanExpansion,
       gridColumnStart: gridColExpansion,
@@ -68,7 +97,7 @@ export default {
       gridRowEnd: gridRowExpansion,
     },
     fontFamily: {
-      sans: ["Noto Sans JP", "Arial", "Helvetica", "sans"],
+      sans: ["var(--thud-font-text)"],
       display: ["Satisfy", "serif"],
     },
   },

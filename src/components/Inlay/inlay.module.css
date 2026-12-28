@@ -5,6 +5,6 @@
   font-size: 1rem;
   line-height: 1;
   translate: -50% -50%;
-  color: goldenrod;
+  color: var(--fretr-inlay);
   opacity: 0.9;
 }

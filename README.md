@@ -26,7 +26,7 @@ Other commands:
 
 ## Using the app
 
-Choose an instrument, one of its tunings, a scale, and a root note. Fretr then labels every position on the fret board. Notes in the selected scale are highlighted, the root is green, and any special notes defined by the scale (such as a blues "blue note") are blue. Notes outside the scale remain visible but faded.
+Choose an instrument, one of its tunings, a scale, and a root note. Fretr then labels every position on the fret board. Notes in the selected scale are highlighted, the root is brown, and any special notes defined by the scale (such as a blues "blue note") are blue. Notes outside the scale remain visible but faded.
 
 Notes are spelled to match the selected scale rather than always using sharps. For example, F major displays B♭ where an A♯ would sound at the same fret. Background colors behind the fret board indicate octaves, and those colors are consistent across instruments. Instrument, tuning, root, and scale selections are saved in the browser via `localStorage`, so the app reopens where you left off.
 
@@ -39,6 +39,10 @@ Notes are spelled to match the selected scale rather than always using sharps. F
 - `src/context/notation.ts` — conversions between MIDI numbers and spelled notes
 - `src/persistence/` — `localStorage` hydration and storage
 - `src/App.jsx` — application shell
+
+## Styling
+
+Colors, type, and spacing come from [Thudsystem](https://github.com/thudfactor/thudsystem). `tailwind.config.js` exposes them as utilities such as `p-thud-xs` and `text-thud-md`. Fretr's own tokens, such as the octave colors, start with `--fretr-` and are defined in `src/css/tailwind.css`.
 
 ## Instruments and tunings
 

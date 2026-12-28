@@ -146,7 +146,7 @@ export function FretBoard({ className = "" }: FretBoardProps) {
 
   return (
     <div className={className}>
-      <div className="options mb-5 flex">
+      <div className="options mb-thud-xs flex">
         <InstrumentSelector
           className="mr-2"
           instrument={instrument}
@@ -160,7 +160,7 @@ export function FretBoard({ className = "" }: FretBoardProps) {
         />
       </div>
       <div
-        className={`bg-white grid gap-0 max-w-full overflow-x-scroll bx-2 strings-${tuning.strings.length}`}
+        className={`bg-board text-board-ink grid gap-0 max-w-full overflow-x-scroll bx-2 strings-${tuning.strings.length}`}
       >
         {inlays.map((fret) => (
           <Inlay

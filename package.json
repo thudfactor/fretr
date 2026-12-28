@@ -17,7 +17,8 @@
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "storage-available": "^1.1.0"
+    "storage-available": "^1.1.0",
+    "thudsystem": "github:thudfactor/thudsystem#d0ea9f9"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^7.0.1",
