@@ -1,45 +1,72 @@
+@import "thudsystem/tokens.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+
+  /* Fretr's own tokens. The board looks the same in light and dark mode, so
+     these point at ramp colors instead of the system's semantic tokens. */
+  --fretr-board: var(--thud-smoky-studio-50);
+  --fretr-board-ink: var(--thud-smoky-studio-950);
+  --fretr-wire: var(--thud-smoky-studio-600);
+  --fretr-inlay: var(--thud-command-500);
+  --fretr-note-root: var(--thud-dress-700);
+  --fretr-note-special: var(--thud-sciences-700);
+  --fretr-note-scale: var(--thud-smoky-studio-800);
+  --fretr-note-ink: var(--thud-smoky-studio-50);
+
+  --fretr-octave-1: var(--thud-engineering-100);
+  --fretr-octave-2: var(--thud-engineering-200);
+  --fretr-octave-3: var(--thud-engineering-300);
+  --fretr-octave-4: var(--thud-sciences-100);
+  --fretr-octave-5: var(--thud-sciences-200);
+  --fretr-octave-6: var(--thud-sciences-300);
+  --fretr-octave-7: var(--thud-oceans-embrace-100);
+  --fretr-octave-8: var(--thud-oceans-embrace-200);
+  --fretr-octave-9: var(--thud-oceans-embrace-300);
+}
 
 .note {
   mix-blend-mode: multiply;
 }
 
 .octave-1 {
-  @apply bg-red-100;
+  background-color: var(--fretr-octave-1);
 }
 
 .octave-2 {
-  @apply bg-red-200;
+  background-color: var(--fretr-octave-2);
 }
 
 .octave-3 {
-  @apply bg-red-300;
+  background-color: var(--fretr-octave-3);
 }
 
 .octave-4 {
-  @apply bg-blue-100;
+  background-color: var(--fretr-octave-4);
 }
 
 .octave-5 {
-  @apply bg-blue-200;
+  background-color: var(--fretr-octave-5);
 }
 
 .octave-6 {
-  @apply bg-blue-300;
+  background-color: var(--fretr-octave-6);
 }
 
 .octave-7 {
-  @apply bg-green-100;
+  background-color: var(--fretr-octave-7);
 }
 
 .octave-8 {
-  @apply bg-green-200;
+  background-color: var(--fretr-octave-8);
 }
 
 .octave-9 {
-  @apply bg-green-300;
+  background-color: var(--fretr-octave-9);
 }
 
 .string-10 {

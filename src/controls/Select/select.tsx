@@ -8,12 +8,12 @@ interface SelectProps {
 
 export function Select({ value, options, label, name, onChange }: SelectProps) {
   return (
-    <label className="mr-6">
-      <span className="text-white">{label}</span>
+    <label className="mr-thud-xs text-thud-sm">
+      <span>{label}</span>
       <select
         name={name}
         value={value}
-        className="border border-gray-600 mr-2 text-base p-2 mx-4"
+        className="border border-wire bg-page text-ink text-thud-sm p-thud-2xs mx-thud-2xs"
         onChange={onChange}
       >
         {options.map((o) => (

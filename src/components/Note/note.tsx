@@ -12,10 +12,10 @@ interface NoteProps {
 }
 
 const highlightClasses: Record<NoteHighlight, string> = {
-  root: "bg-green-800 text-white",
-  special: "bg-blue-700 text-white",
-  scale: "bg-gray-700 text-white",
-  none: "bg-transparent text-black opacity-25",
+  root: "bg-note-root text-note-ink",
+  special: "bg-note-special text-note-ink",
+  scale: "bg-note-scale text-note-ink",
+  none: "bg-transparent opacity-25",
 };
 
 export function Note({
@@ -29,11 +29,11 @@ export function Note({
   const fretWire = fret === 0 ? "border-r-4" : "border-r";
   return (
     <div
-      className={`note relative text-center p-2 border-gray-600 ${fretWire} octave-${octave} string-${stringNumber} fret-${fret}`}
+      className={`note relative text-center p-thud-2xs border-wire ${fretWire} octave-${octave} string-${stringNumber} fret-${fret}`}
       data-inst-string={instString}
     >
       <div
-        className={`noteName mx-auto w-8 font-medium p-1 rounded-md relative text-xs ${highlightClasses[highlight]} note-${name}`}
+        className={`noteName mx-auto w-8 font-medium p-1 rounded-md relative text-thud-xs ${highlightClasses[highlight]} note-${name}`}
       >
         {name}
       </div>

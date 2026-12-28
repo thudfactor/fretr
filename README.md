@@ -40,6 +40,10 @@ Notes are spelled to match the selected scale rather than always using sharps. F
 - `src/persistence/` — `localStorage` hydration and storage
 - `src/App.jsx` — application shell
 
+## Styling
+
+Colors, type, and spacing come from [Thudsystem](https://github.com/thudfactor/thudsystem). `tailwind.config.js` exposes them as utilities such as `p-thud-xs` and `text-thud-md`. Fretr's own tokens, such as the octave colors, start with `--fretr-` and are defined in `src/css/tailwind.css`.
+
 ## Instruments and tunings
 
 Instrument data lives in `src/context/instrument-rack.ts`. Each instrument sets its number of frets, the positions of its inlays, and one or more tunings. Here is a four-string, 18-fret ukulele with standard ("Reentrant") and Low G tunings:

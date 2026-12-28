@@ -12,7 +12,7 @@ export function String({ frets, stringNumber, stringWidth }: StringProps) {
       }`}
     >
       <div
-        className="absolute top-1/2 left-0 right-0 -translate-y-1/2 bg-gray-500 opacity-25"
+        className="absolute top-1/2 left-0 right-0 -translate-y-1/2 bg-wire opacity-25"
         style={{ height: `${stringWidth}px` }}
       ></div>
     </div>
