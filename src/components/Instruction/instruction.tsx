@@ -16,7 +16,7 @@ export function Instruction() {
         <ul className="my-thud-sm mx-thud-xs list-disc">
           <li className="mb-thud-xs">
             All notes in the current scale are highlighted. The root note is
-            highlighted in brown.
+            highlighted in green.
           </li>
           <li className="mb-thud-xs">
             Notes outside the current scale are still shown, but faded, so you
