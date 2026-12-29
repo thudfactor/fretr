@@ -1,4 +1,7 @@
 @import "thudsystem/tokens.css";
+@import "thudsystem/field.css";
+@import "thudsystem/label.css";
+@import "thudsystem/select.css";
 
 @tailwind base;
 @tailwind components;
