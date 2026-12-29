@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 interface SelectProps {
   value: string;
   label: string;
@@ -7,13 +9,18 @@ interface SelectProps {
 }
 
 export function Select({ value, options, label, name, onChange }: SelectProps) {
+  const id = useId();
+
   return (
-    <label className="mr-thud-xs text-thud-sm">
-      <span>{label}</span>
+    <div className="thud-field">
+      <label className="thud-label" htmlFor={id}>
+        {label}
+      </label>
       <select
+        className="thud-select"
+        id={id}
         name={name}
         value={value}
-        className="border border-control bg-page text-ink text-thud-sm p-thud-2xs mx-thud-2xs"
         onChange={onChange}
       >
         {options.map((o) => (
@@ -22,6 +29,6 @@ export function Select({ value, options, label, name, onChange }: SelectProps) {
           </option>
         ))}
       </select>
-    </label>
+    </div>
   );
 }

@@ -146,14 +146,15 @@ export function FretBoard({ className = "" }: FretBoardProps) {
 
   return (
     <div className={className}>
-      <div className="options mb-thud-xs flex">
+      <div className="options mb-thud-xs flex flex-wrap gap-thud-xs">
         <InstrumentSelector
-          className="mr-2"
+          className="flex flex-wrap gap-thud-xs"
           instrument={instrument}
           tuning={tuning}
           handleChange={handleInstrumentChange}
         />
         <ScaleSelector
+          className="flex flex-wrap gap-thud-xs"
           root={root}
           scale={scale}
           handleChange={handleScaleChange}
