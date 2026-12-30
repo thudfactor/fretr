@@ -118,3 +118,7 @@ npm run deploy
 ```
 
 Run `npm run deploy:dry-run` first if you want to validate the build and Worker configuration without publishing.
+
+## License
+
+[All rights reserved](LICENSE). This repository is public so that people can read it. It isn't open source, and using any part of the code needs written permission.
